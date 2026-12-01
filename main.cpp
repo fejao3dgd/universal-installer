@@ -1,9 +1,11 @@
 #include <iostream>
+#include <string>
 using namespace std;
 
 int main() {
-    string universal =
-    "\033[92m" R"(
+	string term_sty;
+	string universal =
+    	"\033[92m" R"(
                                         ####
         ##        ##    ####       ##   ####    ##          ##  #########   ###########       ######         #########      ###
         ##        ##    ##  ##     ##            ##        ##   ##          ##         ##   ##      ##      ###     ###     ###
@@ -23,7 +25,14 @@ int main() {
 	####	##	##  ## 	 ##    ###	      ####		###	 ###	###		###		##		##    ###
 	####	##	  ####     #####	      ####		##	  ##	############	############	#########	##      ###
     )";
-    cout << universal << endl;
+
+    cout << universal << "\033[0m" << endl;
+
+	cout << "\nDigite o comando padrão de instalação do sistema: ";
+	getline(cin, term_sty);
+
+	cout << "\nO comando recebido foi: ";
+	cout << term_sty;
 
     return 0;
 };
