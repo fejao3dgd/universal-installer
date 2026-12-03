@@ -43,6 +43,7 @@ int main() {
         distro = popen("grep '^ID=' /etc/os-release | cut -d '=' -f2 | tr -d '\"' ", "r");
         while (fgets(base, sizeof(base), distro) != nullptr) {
             base_dis += base;
+            
         }
         pclose(distro);
     }
